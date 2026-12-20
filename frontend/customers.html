@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customers — MobileStore CRM</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ms_crm_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="customers" data-title="Customers">
+    <div id="crmApp" class="crm-shell">
+      <div id="sidebarMount"></div>
+      <div class="crm-main">
+        <div id="topbarMount"></div>
+        <main class="crm-content fade-in">
+          <div class="page-heading">
+            <div>
+              <h1>Customer Directory</h1>
+              <p>Unified customer profiles built from converted buyers and active enquiries.</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Customer filter">
+              <button type="button" class="active" data-cust-filter="All">All Customers</button>
+              <button type="button" data-cust-filter="Converted">Buyers</button>
+              <button type="button" data-cust-filter="Active">Prospects</button>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="toolbar">
+              <div class="search-box">
+                <span id="custSearchIcon"></span>
+                <input class="form-input" type="search" id="custSearchInput" placeholder="Search customer name, email, or phone..." />
+              </div>
+              <span id="custCountLabel" style="font-size: 0.85rem; color: var(--text-muted);">0 customers</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Contact</th>
+                    <th>Purchase Interests</th>
+                    <th>Enquiries</th>
+                    <th class="num">Total Value</th>
+                    <th class="num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Edit Customer Details Modal -->
+    <div id="customerModal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-dialog modal-sm">
+        <div class="modal-header">
+          <h2>Update Customer Details</h2>
+          <button type="button" class="btn btn-ghost btn-icon" data-close-modal="customerModal">&times;</button>
+        </div>
+        <form id="customerForm">
+          <div class="modal-body">
+            <input type="hidden" id="custLeadId" />
+            <div class="form-group">
+              <label class="form-label" for="custNameInput">Full Name</label>
+              <input class="form-input" type="text" id="custNameInput" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="custEmailInput">Email Address</label>
+              <input class="form-input" type="email" id="custEmailInput" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="custPhoneInput">Phone Number</label>
+              <input class="form-input" type="tel" id="custPhoneInput" required />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="customerModal">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script src="/js/common.js"></script>
+    <script src="/js/customers.js"></script>
+  </body>
+</html>

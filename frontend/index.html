@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MobileStore CRM — Client Lead Management System</title>
+    <meta name="description" content="Manage smartphone enquiries, customer follow-ups, accessories catalog, and sales conversions with MobileStore CRM." />
+    <meta property="og:title" content="MobileStore CRM" />
+    <meta property="og:description" content="Full-stack Client Lead Management System for mobile shops and accessories stores." />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ms_crm_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a href="/" class="brand-wordmark">MobileStore CRM</a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#catalog">Smartphones</a>
+          <a href="#workflow">Lead Pipeline</a>
+          <a href="/enquiry">Customer Enquiry</a>
+          <a href="/dashboard">Admin Console</a>
+        </nav>
+        <div class="site-header-actions">
+          <button type="button" class="theme-toggle-btn" aria-label="Switch to Dark Mode" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle-label">Dark Mode</span>
+          </button>
+          <a href="/login" class="btn btn-primary btn-sm">Admin Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy fade-in">
+              <span class="eyebrow-text">Mobile Shop &amp; Accessories Store</span>
+              <h1 class="hero-title">Turn every showroom enquiry into a closed sale.</h1>
+              <p class="hero-subtitle">
+                Capture website contact form leads, track walk-in smartphone enquiries, schedule customer follow-ups, and measure sales conversions in one clean workspace.
+              </p>
+              <div class="hero-actions">
+                <a href="/enquiry" class="btn btn-primary">Submit Customer Enquiry</a>
+                <a href="/login" class="btn btn-secondary">Open Admin Dashboard</a>
+              </div>
+            </div>
+            <div class="hero-media fade-in">
+              <img
+                src="/src/assets/images/hero_mobile_showroom_1797767309670.jpg"
+                alt="Modern flagship smartphone retail showroom with dark slate display tables"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metrics-strip-item">
+              <div class="value">7 Sources</div>
+              <div class="label">Website, Walk-in, Instagram, WhatsApp &amp; more</div>
+            </div>
+            <div class="metrics-strip-item">
+              <div class="value">3 Stages</div>
+              <div class="label">New, Contacted, and Converted tracking</div>
+            </div>
+            <div class="metrics-strip-item">
+              <div class="value">Notes &amp; Calls</div>
+              <div class="label">Per-lead history with overdue reminders</div>
+            </div>
+            <div class="metrics-strip-item">
+              <div class="value">CSV Export</div>
+              <div class="label">Live analytics powered by Express &amp; MongoDB</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="catalog" class="landing-section">
+        <div class="container">
+          <div class="section-header-block">
+            <h2>Explore featured smartphones and accessories</h2>
+            <p>Customers can browse flagship categories and send a direct enquiry that lands immediately in the admin CRM dashboard.</p>
+          </div>
+          <div class="showcase-grid">
+            <article class="showcase-card">
+              <div class="showcase-card-img">
+                <img
+                  src="/src/assets/images/product_flagship_phone_1797767310534.jpg"
+                  alt="Flagship smartphones in brushed titanium and deep midnight blue"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="showcase-card-body">
+                <h3>Flagship &amp; 5G Smartphones</h3>
+                <p>iPhone, Samsung Galaxy, OnePlus, Vivo, Oppo, Redmi, and Realme devices with exchange quotes and EMI assistance.</p>
+                <div style="margin-top: auto; padding-top: 8px;">
+                  <a href="/enquiry" class="btn btn-secondary btn-sm">Enquire about a phone</a>
+                </div>
+              </div>
+            </article>
+            <article class="showcase-card">
+              <div class="showcase-card-img">
+                <img
+                  src="/src/assets/images/product_audio_accessories_1797767309628.jpg"
+                  alt="Premium mobile accessories including protective case, earbuds, magnetic charger, and USB-C cable"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="showcase-card-body">
+                <h3>Genuine Mobile Accessories</h3>
+                <p>Protective cases, wireless earbuds, fast chargers, braided cables, and screen guards bundled with showroom orders.</p>
+                <div style="margin-top: auto; padding-top: 8px;">
+                  <a href="/enquiry" class="btn btn-secondary btn-sm">Request accessory pricing</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="landing-section landing-section-alt">
+        <div class="container">
+          <div class="section-header-block">
+            <h2>Built for daily retail sales teams</h2>
+            <p>Every enquiry moves cleanly from first contact to follow-up and final conversion with full audit history.</p>
+          </div>
+          <div class="feature-grid-3">
+            <div class="feature-item">
+              <span class="feature-index">01</span>
+              <h3>Automatic Web Lead Capture</h3>
+              <p>Submissions from the public enquiry page are validated on the server, saved with status New, and tagged as Website Contact Form.</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-index">02</span>
+              <h3>Follow-up Scheduling</h3>
+              <p>Log customer call notes, schedule callback dates, highlight overdue tasks, and mark completed follow-ups with one click.</p>
+            </div>
+            <div class="feature-item">
+              <span class="feature-index">03</span>
+              <h3>Real-time Sales Analytics</h3>
+              <p>Monitor conversion rates, product demand, lead source performance, and export full CRM records to CSV anytime.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>MobileStore CRM &middot; Future Interns Full Stack Task 2 (FUTURE_FS_02)</span>
+        <div style="display: flex; gap: 20px;">
+          <a href="/enquiry">Customer Enquiry</a>
+          <a href="/login">Admin Login</a>
+          <a href="/dashboard">Dashboard</a>
+        </div>
+      </div>
+    </footer>
+    <script src="/js/common.js"></script>
+  </body>
+</html>

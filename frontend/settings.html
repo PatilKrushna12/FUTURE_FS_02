@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — MobileStore CRM</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ms_crm_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="settings" data-title="Settings & Profile">
+    <div id="crmApp" class="crm-shell">
+      <div id="sidebarMount"></div>
+      <div class="crm-main">
+        <div id="topbarMount"></div>
+        <main class="crm-content fade-in">
+          <div class="page-heading">
+            <div>
+              <h1>Settings &amp; Profile</h1>
+              <p>Manage your store administrator profile, security password, and appearance preferences.</p>
+            </div>
+          </div>
+
+          <section class="settings-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Admin Profile</h2>
+              </div>
+              <div class="panel-body">
+                <div class="profile-header-row">
+                  <img
+                    src="/src/assets/images/avatar_admin_owner_1797767310633.jpg"
+                    alt="Store administrator portrait"
+                    class="profile-avatar-lg"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div>
+                    <div id="profileDisplayName" style="font-weight: 700; font-size: 1.05rem;">Store Admin</div>
+                    <div id="profileDisplayEmail" style="font-size: 0.875rem; color: var(--text-muted);">—</div>
+                  </div>
+                </div>
+                <form id="profileForm" style="display: flex; flex-direction: column; gap: 14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="profNameInput">Full Name</label>
+                    <input class="form-input" type="text" id="profNameInput" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profStoreInput">Store Name</label>
+                    <input class="form-input" type="text" id="profStoreInput" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="profPhoneInput">Contact Phone</label>
+                    <input class="form-input" type="tel" id="profPhoneInput" placeholder="+91 98765 43210" />
+                  </div>
+                  <div>
+                    <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Change Password</h2>
+              </div>
+              <div class="panel-body">
+                <form id="passwordForm" style="display: flex; flex-direction: column; gap: 14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="currPassInput">Current Password</label>
+                    <input class="form-input" type="password" id="currPassInput" required autocomplete="current-password" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="newPassInput">New Password (min 8 chars)</label>
+                    <input class="form-input" type="password" id="newPassInput" required minlength="8" autocomplete="new-password" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="confirmPassInput">Confirm New Password</label>
+                    <input class="form-input" type="password" id="confirmPassInput" required minlength="8" autocomplete="new-password" />
+                  </div>
+                  <div>
+                    <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Appearance</h2>
+              </div>
+              <div class="panel-body" style="display: flex; flex-direction: column; gap: 14px;">
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Choose your preferred theme for the CRM workspace.</p>
+                <div class="segmented" style="align-self: flex-start;">
+                  <button type="button" id="themeLightBtn">Light Mode</button>
+                  <button type="button" id="themeDarkBtn">Dark Mode</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Application Information</h2>
+              </div>
+              <div class="panel-body">
+                <div class="detail-kv-grid">
+                  <div class="detail-kv">
+                    <div class="k">Application</div>
+                    <div class="v">MobileStore CRM</div>
+                  </div>
+                  <div class="detail-kv">
+                    <div class="k">Repository</div>
+                    <div class="v mono">FUTURE_FS_02</div>
+                  </div>
+                  <div class="detail-kv">
+                    <div class="k">Storage Mode</div>
+                    <div class="v" id="settingsDbMode">Checking...</div>
+                  </div>
+                  <div class="detail-kv">
+                    <div class="k">Session</div>
+                    <div class="v">Protected HTTP-only cookie</div>
+                  </div>
+                </div>
+                <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+                  <button type="button" id="settingsLogoutBtn" class="btn btn-danger-ghost btn-sm">Sign Out of Account</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script src="/js/common.js"></script>
+    <script src="/js/settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Sign In — MobileStore CRM</title>
+    <meta name="description" content="Sign in to the MobileStore CRM admin console to manage leads, customers, follow-ups, and analytics." />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ms_crm_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <button type="button" class="theme-toggle-btn auth-theme-corner" aria-label="Switch to Dark Mode" aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+      <span class="theme-toggle-label">Dark Mode</span>
+    </button>
+    <main class="auth-page">
+      <section class="auth-visual" aria-hidden="true">
+        <img
+          src="/src/assets/images/hero_mobile_showroom_1797767309670.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+        />
+        <div class="auth-visual-content">
+          <h2>Your mobile store pipeline, organized.</h2>
+          <p>Review website enquiries, log call notes, track upcoming follow-ups, and monitor smartphone sales conversions from one workspace.</p>
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card fade-in">
+          <a href="/" class="auth-card-brand">MobileStore CRM</a>
+
+          <!-- First-Run Admin Setup Form (Shown only before an admin account exists) -->
+          <div id="setupView" class="hidden">
+            <h1>Create Admin Account</h1>
+            <p class="auth-sub">Set up the first store owner account to unlock your CRM dashboard.</p>
+            <div id="setupError" class="alert-box alert-error hidden" role="alert"></div>
+            <form id="setupForm" class="auth-form" style="margin-top: 14px;" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="setupName">Full Name <span class="req">*</span></label>
+                <input class="form-input" type="text" id="setupName" placeholder="e.g. Krishna Patil" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setupStore">Store Name</label>
+                <input class="form-input" type="text" id="setupStore" value="MobileStore Showroom" placeholder="Your mobile shop name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setupEmail">Admin Email <span class="req">*</span></label>
+                <input class="form-input" type="email" id="setupEmail" placeholder="owner@mobilestore.com" required autocomplete="username" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setupPassword">Password (min 8 chars) <span class="req">*</span></label>
+                <div class="input-with-toggle">
+                  <input class="form-input" type="password" id="setupPassword" placeholder="Create a strong password" required minlength="8" autocomplete="new-password" />
+                  <button type="button" class="input-toggle-btn" data-toggle-password="setupPassword" aria-label="Show password"></button>
+                </div>
+              </div>
+              <button type="submit" id="setupBtn" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+                Create Account &amp; Enter Dashboard
+              </button>
+            </form>
+          </div>
+
+          <!-- Standard Admin Login Form -->
+          <div id="loginView">
+            <h1>Admin Sign In</h1>
+            <p class="auth-sub">Enter your credentials to access leads, customers, and reports.</p>
+            <div id="loginError" class="alert-box alert-error hidden" role="alert"></div>
+            <form id="loginForm" class="auth-form" style="margin-top: 14px;" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="loginEmail">Email Address <span class="req">*</span></label>
+                <input class="form-input" type="email" id="loginEmail" placeholder="admin@mobilestore.com" required autocomplete="username" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+                <div class="input-with-toggle">
+                  <input class="form-input" type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+                  <button type="button" class="input-toggle-btn" data-toggle-password="loginPassword" aria-label="Show password"></button>
+                </div>
+              </div>
+              <button type="submit" id="loginBtn" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+                Sign In to CRM
+              </button>
+            </form>
+          </div>
+
+          <div class="auth-footer-links">
+            <a href="/">Back to Home</a>
+            <a href="/enquiry">Customer Enquiry Form</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

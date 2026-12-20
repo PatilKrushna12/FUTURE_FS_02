@@ -1,0 +1,6 @@
+{
+  "name": "MobileStore CRM",
+  "description": "Full-stack Client Lead Management System for a mobile shop and accessories store built with HTML5, CSS3, Vanilla JavaScript, Node.js, Express.js, and MongoDB Atlas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

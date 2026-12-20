@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — MobileStore CRM</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ms_crm_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="dashboard" data-title="Dashboard Overview">
+    <div id="crmApp" class="crm-shell">
+      <div id="sidebarMount"></div>
+      <div class="crm-main">
+        <div id="topbarMount"></div>
+        <main class="crm-content fade-in">
+          <div class="page-heading">
+            <div>
+              <h1>Dashboard Overview</h1>
+              <p>Live enquiries, conversion performance, and upcoming showroom follow-ups.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="/enquiry" class="btn btn-secondary btn-sm">Public Enquiry Form</a>
+              <button type="button" id="dashAddLeadBtn" class="btn btn-primary btn-sm">Add New Lead</button>
+            </div>
+          </div>
+
+          <section class="kpi-grid" aria-label="Key metrics">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Leads</span>
+              <span class="kpi-value" id="statTotalLeads">0</span>
+              <span class="kpi-note" id="statPipelineValue">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">New Leads</span>
+              <span class="kpi-value status-new" id="statNewLeads">0</span>
+              <span class="kpi-note">Awaiting first contact</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Contacted Leads</span>
+              <span class="kpi-value status-contacted" id="statContactedLeads">0</span>
+              <span class="kpi-note">Active conversations</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Converted Leads</span>
+              <span class="kpi-value status-converted" id="statConvertedLeads">0</span>
+              <span class="kpi-note" id="statConvertedRevenue">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Total Customers</span>
+              <span class="kpi-value" id="statTotalCustomers">0</span>
+              <span class="kpi-note">Unique email contacts</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Conversion Rate</span>
+              <span class="kpi-value" id="statConversionRate">0%</span>
+              <span class="kpi-note" id="statOverdueNote">0 overdue follow-ups</span>
+            </div>
+          </section>
+
+          <section class="charts-grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Monthly Enquiries &amp; Conversions</h2>
+                  <span class="panel-sub">Last 6 months from database records</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-canvas-wrap">
+                  <canvas id="monthlyChart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Product Interest</h2>
+                  <span class="panel-sub">Demand by smartphone or accessory</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-canvas-wrap">
+                  <canvas id="productChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="charts-grid-equal">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Sales Performance Trend</h2>
+                  <span class="panel-sub">Estimated revenue from converted leads</span>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="chart-canvas-wrap chart-canvas-sm">
+                  <canvas id="salesChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Upcoming Follow-ups</h2>
+                  <span class="panel-sub">Overdue items highlighted in red</span>
+                </div>
+                <a href="/leads" class="btn btn-ghost btn-sm">View all leads</a>
+              </div>
+              <div id="upcomingFollowUpsList" class="list-stack"></div>
+            </div>
+          </section>
+
+          <section class="charts-grid-2">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Recent Customer Enquiries</h2>
+                  <span class="panel-sub">Latest leads including website form submissions</span>
+                </div>
+                <a href="/leads" class="btn btn-secondary btn-sm">Manage Leads</a>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Product</th>
+                      <th>Source</th>
+                      <th>Status</th>
+                      <th class="num">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentLeadsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Recent Activity</h2>
+                  <span class="panel-sub">Latest enquiries and call notes</span>
+                </div>
+              </div>
+              <div id="recentActivityList" class="list-stack"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script src="/vendor/chart.umd.js"></script>
+    <script src="/js/common.js"></script>
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>

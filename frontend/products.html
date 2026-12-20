@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products — MobileStore CRM</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ms_crm_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="products" data-title="Products">
+    <div id="crmApp" class="crm-shell">
+      <div id="sidebarMount"></div>
+      <div class="crm-main">
+        <div id="topbarMount"></div>
+        <main class="crm-content fade-in">
+          <div class="page-heading">
+            <div>
+              <h1>Product Catalog</h1>
+              <p>Manage smartphones and mobile accessories available for customer enquiries.</p>
+            </div>
+            <button type="button" id="openAddProductBtn" class="btn btn-primary btn-sm">Add Product</button>
+          </div>
+
+          <div class="toolbar" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md);">
+            <div class="search-box">
+              <span id="prodSearchIcon"></span>
+              <input class="form-input" type="search" id="prodSearchInput" placeholder="Search model or brand..." />
+            </div>
+            <select class="form-select" id="prodCategoryFilter" aria-label="Filter category">
+              <option value="All">All Categories</option>
+              <option value="Smartphones">Smartphones</option>
+              <option value="Mobile Accessories">Mobile Accessories</option>
+              <option value="Audio & Earbuds">Audio &amp; Earbuds</option>
+              <option value="Chargers & Cables">Chargers &amp; Cables</option>
+              <option value="Protection & Cases">Protection &amp; Cases</option>
+              <option value="Wearables">Wearables</option>
+            </select>
+          </div>
+
+          <section id="productsGrid" class="product-grid" aria-live="polite"></section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add / Edit Product Modal -->
+    <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="productModalTitle">Add Product</h2>
+          <button type="button" class="btn btn-ghost btn-icon" data-close-modal="productModal">&times;</button>
+        </div>
+        <form id="productForm">
+          <div class="modal-body">
+            <div id="productFormError" class="alert-box alert-error hidden"></div>
+            <input type="hidden" id="productIdInput" />
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prodNameInput">Product Name <span class="req">*</span></label>
+                <input class="form-input" type="text" id="prodNameInput" placeholder="e.g. iPhone 16 Pro (256GB)" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prodBrandInput">Brand <span class="req">*</span></label>
+                <input class="form-input" type="text" id="prodBrandInput" placeholder="e.g. iPhone, Samsung Galaxy" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prodCategoryInput">Category</label>
+                <select class="form-select" id="prodCategoryInput">
+                  <option value="Smartphones">Smartphones</option>
+                  <option value="Mobile Accessories">Mobile Accessories</option>
+                  <option value="Audio & Earbuds">Audio &amp; Earbuds</option>
+                  <option value="Chargers & Cables">Chargers &amp; Cables</option>
+                  <option value="Protection & Cases">Protection &amp; Cases</option>
+                  <option value="Wearables">Wearables</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prodPriceInput">Price (&#8377;) <span class="req">*</span></label>
+                <input class="form-input" type="number" id="prodPriceInput" min="0" step="1" placeholder="79999" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="prodStockInput">Stock Quantity</label>
+                <input class="form-input" type="number" id="prodStockInput" min="0" step="1" value="10" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prodInStockInput">Availability</label>
+                <select class="form-select" id="prodInStockInput">
+                  <option value="true">In Stock</option>
+                  <option value="false">Out of Stock</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prodDescInput">Short Description</label>
+              <textarea class="form-textarea" id="prodDescInput" placeholder="Key specs, finish, warranty details..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="productModal">Cancel</button>
+            <button type="submit" id="saveProductBtn" class="btn btn-primary">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script src="/js/common.js"></script>
+    <script src="/js/products.js"></script>
+  </body>
+</html>

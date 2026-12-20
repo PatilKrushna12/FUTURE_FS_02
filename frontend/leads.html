@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lead Management — MobileStore CRM</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <script>
+      try {
+        if (localStorage.getItem('ms_crm_theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body data-page="leads" data-title="Lead Management">
+    <div id="crmApp" class="crm-shell">
+      <div id="sidebarMount"></div>
+      <div class="crm-main">
+        <div id="topbarMount"></div>
+        <main class="crm-content fade-in">
+          <div class="page-heading">
+            <div>
+              <h1>Lead Management</h1>
+              <p>Track enquiries, update statuses, log customer notes, and schedule follow-ups.</p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="exportLeadsBtn" class="btn btn-secondary btn-sm">Export CSV</button>
+              <button type="button" id="openAddLeadBtn" class="btn btn-primary btn-sm">Add New Lead</button>
+            </div>
+          </div>
+
+          <section class="panel">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <div class="search-box">
+                  <span id="leadSearchIcon"></span>
+                  <input class="form-input" type="search" id="leadSearchInput" placeholder="Search name, email, phone, product..." />
+                </div>
+                <select class="form-select" id="filterStatus" aria-label="Filter by status">
+                  <option value="All">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Converted">Converted</option>
+                </select>
+                <select class="form-select" id="filterSource" aria-label="Filter by source">
+                  <option value="All">All Sources</option>
+                  <option value="Website Contact Form">Website Contact Form</option>
+                  <option value="Walk-in Customer">Walk-in Customer</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Other">Other</option>
+                </select>
+                <select class="form-select" id="filterProduct" aria-label="Filter by product">
+                  <option value="All">All Products</option>
+                </select>
+              </div>
+              <div class="toolbar-group">
+                <select class="form-select" id="sortLeads" aria-label="Sort leads">
+                  <option value="newest">Newest First</option>
+                  <option value="oldest">Oldest First</option>
+                  <option value="followup">Follow-up Date</option>
+                  <option value="name">Name (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Source</th>
+                    <th>Status</th>
+                    <th>Follow-up</th>
+                    <th class="num">Created</th>
+                    <th class="num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leadsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <span id="leadsPaginationInfo">Showing 0 leads</span>
+              <div class="pagination-controls">
+                <button type="button" id="prevPageBtn" class="btn btn-secondary btn-sm">Previous</button>
+                <span id="pageNumberLabel" class="mono" style="padding: 0 8px;">1 / 1</span>
+                <button type="button" id="nextPageBtn" class="btn btn-secondary btn-sm">Next</button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add / Edit Lead Modal -->
+    <div id="leadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="leadModalTitle">Add New Lead</h2>
+          <button type="button" class="btn btn-ghost btn-icon" data-close-modal="leadModal" aria-label="Close modal">&times;</button>
+        </div>
+        <form id="leadForm" novalidate>
+          <div class="modal-body">
+            <div id="leadFormError" class="alert-box alert-error hidden"></div>
+            <input type="hidden" id="leadIdInput" />
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="leadNameInput">Full Name <span class="req">*</span></label>
+                <input class="form-input" type="text" id="leadNameInput" required placeholder="Customer full name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="leadPhoneInput">Mobile Number <span class="req">*</span></label>
+                <input class="form-input" type="tel" id="leadPhoneInput" required placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="leadEmailInput">Email Address <span class="req">*</span></label>
+                <input class="form-input" type="email" id="leadEmailInput" required placeholder="customer@email.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="leadProductInput">Product Interested In <span class="req">*</span></label>
+                <select class="form-select" id="leadProductInput" required></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="leadSourceInput">Lead Source</label>
+                <select class="form-select" id="leadSourceInput">
+                  <option value="Walk-in Customer">Walk-in Customer</option>
+                  <option value="Website Contact Form">Website Contact Form</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="leadStatusInput">Lead Status</label>
+                <select class="form-select" id="leadStatusInput">
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Converted">Converted</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="leadFollowUpInput">Follow-up Date</label>
+                <input class="form-input" type="date" id="leadFollowUpInput" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="leadValueInput">Estimated Value (&#8377;)</label>
+                <input class="form-input" type="number" id="leadValueInput" min="0" step="1" placeholder="Auto from product" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="leadNotesInput">Customer Notes</label>
+              <textarea class="form-textarea" id="leadNotesInput" placeholder="Preferred color, storage variant, exchange device details..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="leadModal">Cancel</button>
+            <button type="submit" id="saveLeadBtn" class="btn btn-primary">Save Lead</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lead Details, Notes & Follow-ups Drawer -->
+    <div id="leadDrawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="leadDrawer" class="drawer-panel" aria-label="Lead details and follow-up history">
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawerLeadName">Lead Details</h2>
+          <p id="drawerLeadSub" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;"></p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-icon" id="closeDrawerBtn" aria-label="Close drawer">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <div id="drawerInfoGrid" class="detail-kv-grid"></div>
+
+        <div>
+          <div class="drawer-section-title">Follow-ups</div>
+          <form id="addFollowUpForm" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+            <div class="form-row">
+              <input class="form-input" type="text" id="fuTitleInput" placeholder="Follow-up action (e.g. Call with EMI quote)" required />
+              <input class="form-input" type="date" id="fuDateInput" required />
+            </div>
+            <div style="display: flex; gap: 10px;">
+              <input class="form-input" type="text" id="fuNotesInput" placeholder="Optional reminder note" />
+              <button type="submit" class="btn btn-primary btn-sm">Schedule</button>
+            </div>
+          </form>
+          <div id="drawerFollowUpsList"></div>
+        </div>
+
+        <div>
+          <div class="drawer-section-title">Customer Notes</div>
+          <form id="addNoteForm" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+            <textarea class="form-textarea" id="noteContentInput" style="min-height: 76px;" placeholder="Add a call summary or customer preference note..." required></textarea>
+            <div style="display: flex; justify-content: flex-end;">
+              <button type="submit" class="btn btn-secondary btn-sm">Add Note</button>
+            </div>
+          </form>
+          <div id="drawerNotesList"></div>
+        </div>
+      </div>
+    </aside>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <script src="/js/common.js"></script>
+    <script src="/js/leads.js"></script>
+  </body>
+</html>

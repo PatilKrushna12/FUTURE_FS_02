@@ -1,0 +1,149 @@
+@media (max-width: 1280px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .charts-grid-2,
+  .charts-grid-equal,
+  .settings-grid,
+  .enquiry-grid,
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+
+  .feature-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .crm-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .crm-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .crm-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .site-header-inner {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero-section {
+    padding: 40px 0 48px;
+  }
+
+  .showcase-grid,
+  .feature-grid-3,
+  .kpi-grid,
+  .product-grid,
+  .form-row,
+  .detail-kv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .crm-topbar {
+    padding: 0 16px;
+  }
+
+  .crm-content {
+    padding: 18px 16px;
+  }
+
+  .toolbar {
+    padding: 14px 16px;
+  }
+
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .toolbar-group {
+    width: 100%;
+  }
+
+  .toolbar .form-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .auth-card {
+    padding: 26px 20px;
+  }
+
+  .enquiry-card {
+    padding: 22px 18px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn-sm {
+    min-height: 38px;
+  }
+
+  .pagination-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .theme-toggle-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    min-height: 40px;
+  }
+
+  .auth-theme-corner {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+@media (max-width: 440px) {
+  .theme-toggle-btn .theme-toggle-label {
+    display: none;
+  }
+
+  .theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+}
